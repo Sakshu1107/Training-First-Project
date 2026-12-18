@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+from decouple import config
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,13 +22,20 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-sw4w6dtai_t@z)_t5*-!5p@#x6(a6a(to06yb$kz0b5as8pag^'
+# SECRET_KEY = 'django-insecure-sw4w6dtai_t@z)_t5*-!5p@#x6(a6a(to06yb$kz0b5as8pag^'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# DEBUG = True
 
+<<<<<<< HEAD
 ALLOWED_HOSTS = ['.vercel']
+=======
+SECRET_KEY = config('SECRET_KEY')
+>>>>>>> e329e8202770f18ebd99e0dd7bc950b1534138e9
 
+DEBUG = config('DEBUG', cast=bool)
+
+ALLOWED_HOSTS = ['*']
 
 # Application definition
 
@@ -49,6 +58,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django.middleware.clickjacking.WhiteNoiseMiddleware',
 ]
 
 ROOT_URLCONF = 'employee_project.urls'
@@ -127,3 +137,9 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+STORAGES = {
+    "staticfiles": {
+        "BACKEND":
+        "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
